@@ -751,7 +751,7 @@
         return p;
       });
       return (t, cam) => {
-        const slide = seg(t, 1.8, 2.3, "in") * 7;
+        const slide = seg(t, 2.05, 2.4, "in") * 7;
         F.position.set(slide, 0, 0.55);
         sh.forEach((p, i) => {
           const k = seg(t, 0.0 + i * 0.3, 0.42 + i * 0.3, "out");

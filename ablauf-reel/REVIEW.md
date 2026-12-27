@@ -7,3 +7,5 @@
 - **Nicht gebaut:** (2) Fahrer erzaehlt seinen Tag, (3) echte Aufnahmen aus Lager und Fahrzeug mit Schrift.
 - **Ton:** nur Geraeusche (Pixabay-Lizenz, `media-use`). Keine Musik; in Instagram hinzufuegen.
 - **lib/three-bundle.js:** three 0.170 + n8ao, Zufall und Systemzeit durch feste Werte ersetzt, damit jedes Rendern gleich ist.
+- **Entwurf gerendert (41,5 s, 1080x1920, 30 fps):** Bild je Sekunde angesehen, keine schwarzen Stellen. Ton gemessen, nicht gehoert: -15,6 LUFS, Spitze -1,0 dBFS.
+- **Nach dem Entwurf geaendert, noch nicht gerendert:** Ordner bleibt laenger im Bild (vorher ca. 0,3 s leere Flaeche).
