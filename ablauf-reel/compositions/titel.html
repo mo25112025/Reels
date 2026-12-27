@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Barlow Condensed", sans-serif; }
+    .t { position: absolute; left: 120px; top: 288px; width: 830px; color: #15181b; }
+    .t.w { color: #ffffff; }
+    .t .z { display: block; overflow: hidden; padding: 0 10px 6px 0; margin-bottom: -26px; }
+    .t .z > span { display: block; font-weight: 800; font-size: 113px; line-height: 1.16; letter-spacing: -0.012em; white-space: nowrap; }
+    .t .u { display: block; margin-top: 32px; font-weight: 600; font-size: 58px; line-height: 1.08; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="titel" data-width="1080" data-height="1920">
+    <div id="t1" class="clip t" data-start="0" data-duration="2.75" data-track-index="1"><span class="z"><span>Was passiert,</span></span><span class="z"><span>bevor es klingelt?</span></span></div>
+    <div id="t2" class="clip t" data-start="4.0" data-duration="3.5" data-track-index="1"><span class="z"><span>Im Lager</span></span><span class="u">sortieren wir jedes Paket<br />und kontrollieren es</span></div>
+    <div id="t3" class="clip t" data-start="7.5" data-duration="2.7" data-track-index="1"><span class="z"><span>Drei Wege zu Ihnen</span></span></div>
+    <div id="t4" class="clip t" data-start="10.2" data-duration="3.8" data-track-index="1"><span class="z"><span>Feste Tour, 1 Mann</span></span><span class="u">Morgens beladen,<br />dann zustellen</span></div>
+    <div id="t5" class="clip t" data-start="15" data-duration="4.5" data-track-index="1"><span class="z"><span>Feste Tour, 2 Mann</span></span><span class="u">Beladen, zustellen<br />und montieren</span></div>
+    <div id="t6" class="clip t w" data-start="19.5" data-duration="3.35" data-track-index="1"><span class="z"><span>Spontan? Express?</span></span><span class="u">Sie bekommen sofort<br />einen Preisvorschlag</span></div>
+    <div id="t7" class="clip t" data-start="23.15" data-duration="2.5" data-track-index="1"><span class="z"><span>Auch Langstrecke</span></span><span class="u">Fahrer, Fahrzeug und Route<br />plant unser Büro</span></div>
+    <div id="t8" class="clip t w" data-start="25.65" data-duration="1.85" data-track-index="1"><span class="z"><span>Übernachtung?</span></span><span class="u">Buchen wir, wenn nötig</span></div>
+    <div id="t9" class="clip t w" data-start="27.5" data-duration="3.5" data-track-index="1"><span class="z"><span>Jeden Tag notiert</span></span></div>
+    <div id="t10" class="clip t" data-start="31" data-duration="2.3" data-track-index="1"><span class="z"><span>Jede Woche Check</span></span><span class="u">Schäden und Service</span></div>
+    <div id="t11" class="clip t" data-start="33.3" data-duration="2.3" data-track-index="1"><span class="z"><span>Alles geht zum</span></span><span class="z"><span>Steuerberater</span></span></div>
+    <div id="t12" class="clip t" data-start="35.6" data-duration="2.0" data-track-index="1"><span class="z"><span>Und dann</span></span><span class="z"><span>klingelt es.</span></span></div>
+    <div id="t13" class="clip t" data-start="39.1" data-duration="2.4" data-track-index="1"><span class="z"><span id="claim1">Vom Lager bis</span></span><span class="z"><span id="claim2">zu Ihrer Tür</span></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const up = (id, at) => {
+        tl.fromTo(id + " .z > span", { yPercent: 108 }, { yPercent: 0, duration: 0.5, ease: "expo.out", stagger: 0.09 }, at);
+      };
+      const wipe = (id, at) => {
+        tl.fromTo(id + " .z > span", { clipPath: "inset(-10% 100% -10% 0%)" }, { clipPath: "inset(-10% -2% -10% 0%)", duration: 0.42, ease: "power3.inOut", stagger: 0.1 }, at);
+      };
+      const sub = (id, at) => {
+        tl.fromTo(id + " .u", { opacity: 0, filter: "blur(7px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, at);
+      };
+      const out = (id, at) => tl.to(id, { opacity: 0, duration: 0.14, ease: "power2.in" }, at);
+      /* t1 steht im ersten Bild schon da: das ist das Vorschaubild */
+      out("#t1", 2.42);
+      up("#t2", 4.05); sub("#t2", 4.45);
+      wipe("#t3", 7.6);
+      up("#t4", 10.3); sub("#t4", 10.7);
+      out("#t4", 13.8);
+      wipe("#t5", 15.1); sub("#t5", 15.6);
+      up("#t6", 19.6); sub("#t6", 20.75); out("#t6", 22.55);
+      up("#t7", 23.2); sub("#t7", 23.5);
+      wipe("#t8", 25.68); sub("#t8", 25.95);
+      up("#t9", 27.55);
+      wipe("#t10", 31.05); sub("#t10", 31.4);
+      up("#t11", 33.35);
+      up("#t12", 35.65);
+      up("#t13", 39.15);
+      window.__timelines["titel"] = tl;
+    })();
+  </script>
+</template>

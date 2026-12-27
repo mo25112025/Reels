@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #24425c; font-family: "Barlow Condensed", sans-serif; overflow: hidden; }
+    #hy-phone { position: absolute; left: 130px; top: 660px; width: 780px; height: 1500px; border-radius: 92px; background: #111315; box-shadow: 0 34px 70px rgba(6, 16, 26, 0.5), inset 0 0 0 5px #3b4046; }
+    #hy-screen { position: absolute; left: 24px; top: 24px; right: 24px; bottom: 24px; border-radius: 70px; background: #ece9e2; overflow: hidden; }
+    #hy-head { position: absolute; left: 0; right: 0; top: 0; height: 148px; background: #ffffff; border-bottom: 3px solid #d8d4cb; }
+    #hy-logo { position: absolute; left: 46px; top: 38px; width: 200px; height: 84px; object-fit: contain; object-position: left center; }
+    #hy-name { position: absolute; right: 50px; top: 50px; font-weight: 700; font-size: 52px; color: #15181b; }
+    .b { position: absolute; border-radius: 34px; padding: 24px 32px 28px; font-weight: 600; font-size: 62px; line-height: 1.08; color: #15181b; }
+    .me { background: #d3ebc4; border-bottom-right-radius: 8px; right: 34px; }
+    .bu { background: #ffffff; border-bottom-left-radius: 8px; left: 34px; }
+    #hy-b1 { top: 186px; width: 560px; }
+    #hy-dots { top: 414px; width: 170px; height: 88px; }
+    #hy-dots i { position: absolute; top: 34px; width: 22px; height: 22px; border-radius: 50%; background: #8c9094; }
+    #hy-b2 { top: 414px; width: 560px; height: 138px; }
+    #hy-ic { position: absolute; left: 26px; top: 22px; width: 76px; height: 94px; border-radius: 8px; background: #fff; border: 5px solid #15181b; }
+    #hy-ic u { position: absolute; left: 11px; height: 6px; background: #15181b; }
+    #hy-b2 b { position: absolute; left: 128px; top: 38px; font-weight: 700; font-size: 58px; }
+    #hy-b3 { top: 590px; width: 470px; height: 118px; white-space: nowrap; }
+    #hy-fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #d3ebc4; }
+  </style>
+  <div id="root" data-composition-id="handy" data-width="1080" data-height="1920">
+    <div id="hy-bg" style="position: absolute; inset: 0; background: #24425c"></div>
+    <div id="hy-phone" data-layout-allow-overflow>
+      <div id="hy-screen">
+        <div id="hy-head"><img id="hy-logo" src="assets/logo.svg" data-var-src="logo" alt="" /><div id="hy-name">Büro</div></div>
+        <div id="hy-b1" class="b me">Können Sie das heute noch liefern?</div>
+        <div id="hy-dots" class="b bu"><i style="left: 32px"></i><i style="left: 72px"></i><i style="left: 112px"></i></div>
+        <div id="hy-b2" class="b bu"><div id="hy-ic"><u style="top: 18px; width: 34px"></u><u style="top: 36px; width: 44px"></u><u style="top: 54px; width: 26px"></u></div><b>Preisvorschlag</b></div>
+        <div id="hy-b3" class="b me">Passt, los geht’s!</div>
+      </div>
+    </div>
+    <div id="hy-fill" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const pop = (id, at, o) => tl.fromTo(id, { scale: 0.6, opacity: 0, transformOrigin: o }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.5)" }, at);
+      tl.fromTo("#hy-phone", { y: 900, rotation: 5 }, { y: 0, rotation: 0, duration: 0.6, ease: "expo.out" }, 0);
+      pop("#hy-b1", 0.45, "100% 100%");
+      tl.fromTo("#hy-dots", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.95);
+      [0, 1, 2].forEach((i) => tl.fromTo(`#hy-dots i:nth-child(${i + 1})`, { y: 0 }, { y: -14, duration: 0.13, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.0 + i * 0.09));
+      tl.to("#hy-dots", { opacity: 0, duration: 0.05 }, 1.4);
+      pop("#hy-b2", 1.42, "0% 100%");
+      pop("#hy-b3", 2.35, "100% 100%");
+      /* Die Zusage fuellt das Bild und gibt die Strasse frei. b3 im Bild: x 382-852, y 1274-1392 */
+      tl.fromTo("#hy-fill", { clipPath: "inset(1274px 228px 528px 382px round 34px)", opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.98);
+      tl.to("#hy-fill", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.42, ease: "power3.in" }, 2.99);
+      tl.set("#hy-phone, #hy-bg", { opacity: 0 }, 3.45);
+      tl.set("#root", { backgroundColor: "rgba(0,0,0,0)" }, 3.45);
+      tl.to("#hy-fill", { clipPath: "inset(0px 1080px 0px 0px round 0px)", duration: 0.34, ease: "power3.out" }, 3.47);
+      window.__timelines["handy"] = tl;
+    })();
+  </script>
+</template>
