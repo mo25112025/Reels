@@ -1,0 +1,11 @@
+interface:
+  display_name: "Brand protection"
+  short_description: "Find look-alike domains"
+  default_prompt: "Use $whisper-brand-protection to find registered look-alike domains of whisper.security and say which look dangerous."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "whisper-graph"
+      description: "WhisperGraph connector: read-only investigation tools over the internet-infrastructure graph"
+      transport: "streamable_http"
+      url: "https://mcp.whisper.security"

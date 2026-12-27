@@ -1,0 +1,11 @@
+interface:
+  display_name: "Investigate an indicator"
+  short_description: "Triage one domain, IP, URL or hash"
+  default_prompt: "Use $whisper-investigate to check whether 8.8.8.8 is malicious, and show the evidence behind the verdict."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "whisper-graph"
+      description: "WhisperGraph connector: read-only investigation tools over the internet-infrastructure graph"
+      transport: "streamable_http"
+      url: "https://mcp.whisper.security"
