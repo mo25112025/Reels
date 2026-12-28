@@ -666,11 +666,10 @@
         g.add(p);
         return p;
       });
-      const close = say("steuer", 1, 2) + 0.35, go = 4.75;
+      const close = say("steuer", 1, 2) + 0.35;
       return (t, cam) => {
-        const slide = seg(t, go, go + 0.5, "in") * 7;
-        F.position.set(slide, 0, 0.55);
-        sh.forEach((p, i) => { const k = seg(t, at[i] - 0.25, at[i] + 0.2, "out"); p.position.set(lerp([-3.6, 3.8, -3.2][i], 0.12, k) + slide, lerp(0.9, 0.09 + i * 0.03, k), lerp([-1.2, 0.5, 3.4][i], 0.55, k)); p.rotation.y = lerp([0.8, -0.7, 0.6][i], [0.02, -0.025, 0.01][i], k); });
+        F.position.set(0, 0, 0.55);
+        sh.forEach((p, i) => { const k = seg(t, at[i] - 0.25, at[i] + 0.2, "out"); p.position.set(lerp([-3.6, 3.8, -3.2][i], 0.12, k), lerp(0.9, 0.09 + i * 0.03, k), lerp([-1.2, 0.5, 3.4][i], 0.55, k)); p.rotation.y = lerp([0.8, -0.7, 0.6][i], [0.02, -0.025, 0.01][i], k); });
         lid.rotation.z = lerp(2.9, 0, seg(t, close, close + 0.5, "io"));
         path(cam, t, [[0, [0, 9.0, 1.7], [0, 0, -0.1], 36], [5.4, [0, 8.3, 1.6], [0, 0, -0.1], 36, "sine"]]);
       };

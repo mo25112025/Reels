@@ -27,7 +27,7 @@ for i, p in enumerate(PH):
     if len(" ".join(t for t, _ in p["w"])) > 19:
         for j, (t, _) in enumerate(p["w"][:-1]):
             if t[-1] in ".?:": ws[j] += "<br />"
-    H.append(f'    <div id="u{i}" class="clip" data-start="{f(p["s"])}" data-duration="{f(p["e"] - p["s"])}" data-track-index="2"><p class="zt{"" if p["tag"] else " o"}"><span>{" ".join(ws)}</span></p></div>')
+    H.append(f'    <div id="u{i}" class="clip" data-start="{f(p["s"])}" data-duration="{f(p["e"] - p["s"] - .004)}" data-track-index="2"><p class="zt{"" if p["tag"] else " o"}"><span>{" ".join(ws)}</span></p></div>')
 
 # ---------- Arbeitsschritte: [Text, erledigt ab] ----------
 ST = {

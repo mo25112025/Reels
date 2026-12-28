@@ -1,11 +1,7 @@
-# Ablauf-Reel: Stand
+# Prüfung Version 2
 
-- **Idee:** "Was passiert, bevor es klingelt?" Ein Paket vom Lager bis zur Haustuer, danach Buero, Fahrzeug-Check, Steuerberater, Klingel, Logo.
-- **Logo:** `assets/logo.svg` ist ein Platzhalter ("IHR LOGO"). Echtes Logo als `assets/logo.png` oder `.svg` ablegen und den Standardwert der
-  Variable `logo` in `index.html` und das `src` in `compositions/handy.html` anpassen. Firmenfarbe: Variable `color-accent`.
-  Mit einem quadratischen blauen Testlogo geprueft: erscheint auf Kartons, Fahrzeugen, Tagesbericht, Handy, Ordner und Schlussbild.
-- **Nicht gebaut:** (2) Fahrer erzaehlt seinen Tag, (3) echte Aufnahmen aus Lager und Fahrzeug mit Schrift.
-- **Ton:** nur Geraeusche (Pixabay-Lizenz, `media-use`). Keine Musik; in Instagram hinzufuegen.
-- **lib/three-bundle.js:** three 0.170 + n8ao, Zufall und Systemzeit durch feste Werte ersetzt, damit jedes Rendern gleich ist.
-- **Entwurf gerendert (41,5 s, 1080x1920, 30 fps):** Bild je Sekunde angesehen, keine schwarzen Stellen. Ton gemessen, nicht gehoert: -15,6 LUFS, Spitze -1,0 dBFS.
-- **Nach dem Entwurf geaendert, noch nicht gerendert:** Ordner bleibt laenger im Bild (vorher ca. 0,3 s leere Flaeche).
+- `hyperframes check` in drei Teilen (0–23, 23–46, 46–69,8 s): keine Fehler. Hinweise nur zu Rändern der Bedienung von TikTok/Shorts und wenigen Pixeln am oberen Rand bei Reels.
+- Fertiges Video: 1080 x 1920, 30 Bilder/s, 69,8 s, 2094 Bilder, H.264/AAC, −14,1 LUFS, Spitze −2,4 dBFS, keine schwarzen oder eingefrorenen Stellen.
+- Sprache: Spracherkennung auf der fertigen Mischung erkennt alle Sätze richtig.
+- Gefunden und behoben: Ordner rutschte zu früh aus dem Bild (61,1–61,7 s). Dieser Abschnitt wurde neu gerendert und eingesetzt.
+- Nach dem Rendern nur im Projekt geändert: Untertitel enden 4 ms früher, damit sie beim Schnitt nicht ein Bild lang stehen bleiben.
