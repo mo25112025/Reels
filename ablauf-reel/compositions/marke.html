@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c201d; font-family: "Poppins", sans-serif; overflow: hidden; }
+    #ma-foto { position: absolute; left: 0; top: 960px; width: 1080px; height: 560px; overflow: hidden; }
+    #ma-van { position: absolute; left: -206px; top: 20px; width: 1450px; height: 522px; }
+    #ma-a { position: absolute; left: 0; right: 0; top: 972px; height: 110px; background: linear-gradient(#0c201d 6%, rgba(12, 32, 29, 0)); }
+    #ma-b { position: absolute; left: 0; right: 0; top: 1395px; height: 130px; background: linear-gradient(rgba(12, 32, 29, 0), #0c201d 94%); }
+    #ma-logo { position: absolute; left: 130px; top: 430px; width: 820px; height: 172px; }
+    #ma-claim { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-weight: 600; font-size: 56px; line-height: 1.2; letter-spacing: -0.01em; color: #ffffff; }
+    #ma-web { position: absolute; left: 0; right: 0; top: 790px; text-align: center; font-weight: 600; font-size: 44px; line-height: 1.2; color: #7fd694; }
+  </style>
+  <div id="root" data-composition-id="marke" data-width="1080" data-height="1920">
+    <div id="ma-foto" data-layout-allow-overflow><img id="ma-van" src="assets/marke/van-hof.jpg" alt="" data-layout-allow-overflow /></div>
+    <div id="ma-a"></div>
+    <div id="ma-b"></div>
+    <img id="ma-logo" src="assets/marke/logo-dunkel.png" alt="Logitrans Service GmbH" />
+    <div id="ma-claim">Moving Business Forward</div>
+    <div id="ma-web">www.logitrans.de</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ma-van", { scale: 1.0, transformOrigin: "52% 60%" }, { scale: 1.05, duration: 4.5, ease: "none" }, 0);
+      tl.fromTo("#ma-logo", { clipPath: "inset(-5% 100% -5% 0%)", x: -40 }, { clipPath: "inset(-5% 0% -5% 0%)", x: 0, duration: 0.7, ease: "power3.out" }, 0.1);
+      tl.fromTo("#ma-claim", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.36);
+      tl.fromTo("#ma-web", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.2);
+      window.__timelines["marke"] = tl;
+    })();
+  </script>
+</template>

@@ -70,6 +70,26 @@
     tx.repeat.set(o.rx ?? 4, o.ry ?? 4);
     return new T.MeshStandardMaterial({ map: tx, roughness: o.rough ?? 0.92 });
   };
+  /* Holz mit Maserung laengs der y-Achse */
+  K.wood = (hex, o = {}) => {
+    const tx = K.canvas(512, 1024, (g, w, h) => {
+      g.fillStyle = hex;
+      g.fillRect(0, 0, w, h);
+      const sd = o.seed ?? 1;
+      for (let i = 0; i < 520; i++) {
+        const x = K.rnd(i + sd) * w, a = 0.03 + K.rnd(i * 3 + sd) * 0.1, f = 1 + K.rnd(i * 5 + sd) * 2, m = 4 + K.rnd(i * 7 + sd) * 10;
+        g.strokeStyle = K.rnd(i * 11 + sd) > 0.38 ? `rgba(40,20,5,${a})` : `rgba(255,225,180,${a})`;
+        g.lineWidth = 0.6 + K.rnd(i * 13 + sd) * 2.4;
+        g.beginPath();
+        for (let y = 0; y <= h; y += 64) { const q = x + Math.sin((y / h) * Math.PI * 2 * Math.round(f) + (x / w) * 6) * m; y ? g.lineTo(q, y) : g.moveTo(q, y); }
+        g.stroke();
+      }
+    });
+    tx.wrapS = tx.wrapT = T.RepeatWrapping;
+    tx.repeat.set(o.rx ?? 1, o.ry ?? 1);
+    if (o.rot) { tx.rotation = Math.PI / 2; }
+    return new T.MeshStandardMaterial({ map: tx, roughness: o.rough ?? 0.5 });
+  };
   const cache = {};
   K.mat = (hex, rough = 0.75, o = {}) => {
     const k = hex + rough + JSON.stringify(o);
@@ -138,7 +158,7 @@
         g.fillStyle = bg;
         g.fillRect(0, 0, w, h);
         g.fillStyle = fg;
-        g.font = `${weight} ${px}px "Barlow Condensed"`;
+        g.font = `${weight} ${px}px "Poppins"`;
         g.textAlign = "center";
         g.textBaseline = "middle";
         g.fillText(txt, w / 2, h / 2 + px * 0.04);
@@ -148,7 +168,7 @@
   /* ---------- Karton ---------- */
   let kraft, labelM, okM;
   K.initBrand = () => {
-    kraft = [0, 1, 2].map((i) => K.surface(["#C49A6C", "#B98D5E", "#CDA679"][i], { amt: 0.09, n: 7000, size: 2, seed: i * 50, rx: 1, ry: 1 }));
+    kraft = [0, 1, 2].map((i) => K.surface(["#C49A6C", "#B98D5E", "#CDA679"][i], { amt: 0.07, n: 26000, size: 0.9, seed: i * 50, rx: 1.6, ry: 1.6, rough: 0.88 }));
     labelM = new T.MeshStandardMaterial({
       roughness: 0.55,
       map: K.canvas(900, 640, (g, w, h) => {
